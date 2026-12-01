@@ -1,0 +1,155 @@
+{
+  "version": "0.1",
+  "description": "Правила техники упражнений. Описание каждого поля — в docs/methodology.md. Пороги стартовые, уточняются по проверочным видео.",
+
+  "landmarks": {
+    "shoulder": { "left": 11, "right": 12 },
+    "elbow":    { "left": 13, "right": 14 },
+    "wrist":    { "left": 15, "right": 16 },
+    "hip":      { "left": 23, "right": 24 },
+    "knee":     { "left": 25, "right": 26 },
+    "ankle":    { "left": 27, "right": 28 }
+  },
+
+  "general": {
+    "min_visibility": 0.5,
+    "smoothing_window_frames": 5,
+    "min_frames_in_state": 3,
+    "hint_cooldown_sec": 2,
+    "side_selection": "closest_to_camera",
+    "messages": {
+      "not_visible": "Встань так, чтобы тело было видно целиком",
+      "good_rep": "Отлично!"
+    }
+  },
+
+  "metrics": {
+    "knee_angle":      { "type": "angle", "points": ["hip", "knee", "ankle"] },
+    "elbow_angle":     { "type": "angle", "points": ["shoulder", "elbow", "wrist"] },
+    "body_line":       { "type": "angle", "points": ["shoulder", "hip", "ankle"] },
+    "torso_from_vertical":   { "type": "angle_to_vertical",   "points": ["hip", "shoulder"] },
+    "torso_from_horizontal": { "type": "angle_to_horizontal", "points": ["hip", "shoulder"] },
+    "upper_arm_from_vertical": { "type": "angle_to_vertical", "points": ["elbow", "shoulder"] },
+    "hip_position":    { "type": "side_of_line", "line": ["shoulder", "ankle"], "point": "hip", "values": ["above", "below"] },
+    "knee_ankle_width_ratio": { "type": "width_ratio", "numerator": "knee", "denominator": "ankle", "camera": "front" }
+  },
+
+  "exercises": {
+    "squat": {
+      "name": "Приседания",
+      "type": "reps",
+      "camera": "side",
+      "main_metric": "knee_angle",
+      "states": {
+        "up":   { "condition": "main_metric > 160" },
+        "down": { "condition": "main_metric < 100" }
+      },
+      "rep_counted_on": "down -> up",
+      "rep_start_threshold": 140,
+      "errors": [
+        {
+          "id": "shallow_squat",
+          "check_at": "rep_end",
+          "condition": "min(knee_angle) < 140 and min(knee_angle) >= 100",
+          "rep_counted": false,
+          "message": "Присядь глубже — бедро до параллели с полом",
+          "priority": 1
+        },
+        {
+          "id": "torso_lean",
+          "check_at": "down",
+          "condition": "torso_from_vertical > 45",
+          "rep_counted": true,
+          "message": "Держи грудь выше, не заваливайся вперёд",
+          "priority": 2
+        },
+        {
+          "id": "knees_cave",
+          "check_at": "down",
+          "camera": "front",
+          "optional": true,
+          "condition": "knee_ankle_width_ratio < 0.8",
+          "rep_counted": true,
+          "message": "Разводи колени наружу, по линии носков",
+          "priority": 3
+        }
+      ]
+    },
+
+    "pushup": {
+      "name": "Отжимания",
+      "type": "reps",
+      "camera": "side",
+      "main_metric": "elbow_angle",
+      "states": {
+        "up":   { "condition": "main_metric > 160" },
+        "down": { "condition": "main_metric < 90" }
+      },
+      "rep_counted_on": "down -> up",
+      "rep_start_threshold": 130,
+      "errors": [
+        {
+          "id": "hip_sag",
+          "check_at": "always",
+          "condition": "body_line < 160 and hip_position == 'below'",
+          "rep_counted": true,
+          "message": "Не прогибайся в пояснице, напряги пресс",
+          "priority": 1
+        },
+        {
+          "id": "hip_pike",
+          "check_at": "always",
+          "condition": "body_line < 160 and hip_position == 'above'",
+          "rep_counted": true,
+          "message": "Опусти таз — тело в одну линию",
+          "priority": 2
+        },
+        {
+          "id": "partial_pushup",
+          "check_at": "rep_end",
+          "condition": "min(elbow_angle) < 130 and min(elbow_angle) >= 90",
+          "rep_counted": false,
+          "message": "Опускайся ниже — до 90° в локтях",
+          "priority": 3
+        }
+      ]
+    },
+
+    "plank": {
+      "name": "Планка",
+      "type": "hold",
+      "camera": "side",
+      "timer": {
+        "runs_when": "no active errors",
+        "pause_after_error_sec": 1,
+        "stop_when": "not_in_plank"
+      },
+      "errors": [
+        {
+          "id": "not_in_plank",
+          "condition": "torso_from_horizontal > 45",
+          "message": "Прими положение планки",
+          "priority": 0
+        },
+        {
+          "id": "hip_sag",
+          "condition": "body_line < 165 and hip_position == 'below'",
+          "message": "Не прогибайся, подтяни живот",
+          "priority": 1
+        },
+        {
+          "id": "hip_pike",
+          "condition": "body_line < 165 and hip_position == 'above'",
+          "message": "Опусти таз — тело в одну линию",
+          "priority": 2
+        },
+        {
+          "id": "elbows_misplaced",
+          "condition": "upper_arm_from_vertical > 20",
+          "message": "Поставь локти ровно под плечи",
+          "priority": 3
+        }
+      ]
+    }
+  }
+}
