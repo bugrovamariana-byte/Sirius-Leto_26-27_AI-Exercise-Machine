@@ -879,3 +879,205 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Прокачанная сетка из 3 карточек упражнений и схема камеры */
+.exercise-cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex: 1;
+}
+
+.exercise-card-pro {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 22px 20px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exercise-card-pro:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.exercise-card-pro.selected {
+  background: linear-gradient(160deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.92));
+  border-color: #3b82f6;
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.25);
+}
+
+.ex-card-body h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.ex-card-body p {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.ex-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 2;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.meta-icon {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.bg-watermark-icon {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+.camera-scheme-box {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scheme-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.camera-svg-scheme {
+  width: 100%;
+  height: 76px;
+  background: rgba(8, 12, 20, 0.6);
+  border-radius: 10px;
+}
+
+.scheme-caption {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+@media (max-width: 1150px) {
+  .exercise-cards-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Прокачка экрана активной тренировки (скелет, сканер, карточки статов) */
+.scan-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.demo-skeleton-svg {
+  width: 150px;
+  height: 200px;
+  filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.35));
+  z-index: 2;
+}
+
+.btn-camera-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 2;
+  transition: 0.2s;
+}
+
+.btn-camera-cta:hover {
+  background: #2563eb;
+}
+
+.stat-card-highlight {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.stat-huge-number {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.progress-caption {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 8px;
+  text-align: right;
+}
+
+.status-card {
+  border-radius: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.2s;
+}
+
+.status-card.ok {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.status-card.err {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.flex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

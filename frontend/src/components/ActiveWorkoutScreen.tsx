@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Activity } from 'lucide-react';
+import { Activity, Camera, CheckSquare, Pause, Play } from 'lucide-react';
 import type { Exercise, AnalyzeFrameResponse } from '../types/api';
 import { MOCK_ERRORS_BY_EXERCISE } from '../mocks/mockData';
 
@@ -89,12 +89,14 @@ export function ActiveWorkoutScreen({
 
                 <div className="camera-viewport">
                     <video ref={videoRef} autoPlay playsInline muted className={cameraActive ? 'video-feed' : 'hidden'} />
+
                     {!cameraActive && (
                         <div className="camera-placeholder">
+                            <div className="scan-grid-bg" />
                             <div className="skeleton-demo-badge">Скелет MediaPipe готов (33 точки)</div>
-                            <p>Камера выключена (демо-режим)</p>
-                            <button className="btn-glass" onClick={toggleCamera}>
-                                Включить веб-камеру
+                            <button className="btn-camera-cta" onClick={toggleCamera}>
+                                <Camera size={16} />
+                                <span>Включить веб-камеру</span>
                             </button>
                         </div>
                     )}
@@ -133,34 +135,37 @@ export function ActiveWorkoutScreen({
                     {exercise.title.toUpperCase()}
                 </div>
 
-                <div className="stat-block">
+                <div className="stat-card-highlight">
                     <span className="stat-label">
                         {exercise.unit === 'reps' ? 'ПОВТОРЕНИЯ:' : 'УДЕРЖАНИЕ (СЕК):'}
                     </span>
-                    <div className="stat-big-number">{reps} <span className="stat-target">/ {target}</span></div>
+                    <div className="stat-huge-number">{reps} <span className="stat-target">/ {target}</span></div>
                     <div className="progress-track">
                         <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
                     </div>
+                    <span className="progress-caption">Выполнено: {progressPercent}%</span>
                 </div>
 
-                <div className="stat-block">
-                    <span className="stat-label">ВРЕМЯ:</span>
+                <div className="stat-card-highlight">
+                    <span className="stat-label">ВРЕМЯ ПОДХОДА:</span>
                     <div className="stat-time">{formatTime(seconds)}</div>
                 </div>
 
-                <div className="stat-block">
-                    <span className="stat-label">ТЕХНИКА:</span>
+                <div className={feedback.isCorrect ? 'status-card ok' : 'status-card err'}>
+                    <span className="stat-label">ТЕХНИКА ВЫПОЛНЕНИЯ:</span>
                     <div className={feedback.isCorrect ? 'status-good' : 'status-bad'}>
                         {feedback.isCorrect ? 'Отлично' : feedback.feedbackMessage}
                     </div>
                 </div>
 
                 <div className="workout-controls">
-                    <button className="btn-finish" onClick={handleFinish}>
-                        ЗАВЕРШИТЬ
+                    <button className="btn-finish flex-btn" onClick={handleFinish}>
+                        <CheckSquare size={17} />
+                        <span>ЗАВЕРШИТЬ</span>
                     </button>
-                    <button className="btn-pause" onClick={onTogglePause}>
-                        {paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА'}
+                    <button className="btn-pause flex-btn" onClick={onTogglePause}>
+                        {paused ? <Play size={17} /> : <Pause size={17} />}
+                        <span>{paused ? 'ПРОДОЛЖИТЬ' : 'ПАУЗА'}</span>
                     </button>
                 </div>
             </div>
