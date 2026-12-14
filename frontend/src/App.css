@@ -12,46 +12,39 @@ body {
 }
 
 .dark-shell {
+  width: 100vw;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
 }
 
 .app-window {
   width: 100%;
-  max-width: 1040px;
-  min-height: 600px;
+  min-height: 100vh;
   background: rgba(15, 23, 36, 0.78);
   backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
   display: flex;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
 }
 
 .left-sidebar {
-  width: 64px;
-  background: rgba(10, 15, 24, 0.65);
+  width: 72px;
+  background: rgba(10, 15, 24, 0.85);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 24px;
   padding: 20px 0;
+  flex-shrink: 0;
 }
 
 .side-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   border: 1px solid transparent;
   background: transparent;
   color: #94a3b8;
-  font-size: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -71,23 +64,28 @@ body {
 
 .window-content {
   flex: 1;
-  padding: 24px;
+  padding: 32px 40px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
 }
 
-/* Экран тренировки по макету */
 .workout-layout {
   display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 20px;
-  height: 100%;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  height: 78vh;
+  min-height: 520px;
 }
 
 .workout-video-column {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .top-bar-title {
@@ -97,9 +95,9 @@ body {
 }
 
 .back-icon-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.06);
   color: #cbd5e1;
@@ -108,7 +106,7 @@ body {
 }
 
 .brand-title {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: #f8fafc;
 }
@@ -120,9 +118,10 @@ body {
 .camera-viewport {
   position: relative;
   width: 100%;
-  height: 390px;
+  flex: 1;
+  min-height: 360px;
   background: #06080c;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
   display: flex;
@@ -162,10 +161,10 @@ body {
 
 .telemetry-overlay {
   position: absolute;
-  bottom: 14px;
-  left: 16px;
+  bottom: 16px;
+  left: 18px;
   font-family: monospace;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #e2e8f0;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
@@ -178,28 +177,27 @@ body {
 
 .error-banner-overlay {
   position: absolute;
-  bottom: 12px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(127, 29, 29, 0.92);
   border: 1px solid #ef4444;
   color: #fca5a5;
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: 8px;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.4px;
   width: 90%;
   text-align: center;
   white-space: normal;
 }
 
-
 .workout-stats-column {
   background: rgba(30, 41, 59, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -209,54 +207,54 @@ body {
   background: rgba(71, 85, 105, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  padding: 16px;
+  padding: 18px;
   text-align: center;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: 1px;
   color: #f8fafc;
 }
 
 .stat-block {
-  margin: 10px 0;
+  margin: 12px 0;
 }
 
 .stat-label {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: #94a3b8;
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .stat-big-number {
-  font-size: 42px;
+  font-size: 48px;
   font-weight: 800;
   line-height: 1;
   color: #ffffff;
 }
 
 .stat-target {
-  font-size: 18px;
+  font-size: 20px;
   color: #64748b;
   font-weight: 500;
 }
 
 .stat-time {
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 800;
   line-height: 1;
   color: #ffffff;
 }
 
 .status-good {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   color: #4ade80;
 }
 
 .status-bad {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: #f87171;
 }
@@ -264,16 +262,16 @@ body {
 .workout-controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 12px;
+  gap: 14px;
+  margin-top: 16px;
 }
 
 .btn-finish {
-  padding: 12px 16px;
+  padding: 14px 18px;
   background: linear-gradient(180deg, #4d7c0f 0%, #365314 100%);
   border: 1px solid #65a30d;
   color: #ecfccb;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
@@ -285,11 +283,11 @@ body {
 }
 
 .btn-pause {
-  padding: 12px 16px;
+  padding: 14px 18px;
   background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
   border: 1px solid #dc2626;
   color: #fee2e2;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
@@ -300,20 +298,19 @@ body {
   filter: brightness(1.15);
 }
 
-/* Панель симуляции */
 .simulation-panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   background: rgba(15, 23, 42, 0.7);
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-radius: 10px;
   border: 1px dashed rgba(148, 163, 184, 0.3);
 }
 
 .sim-label {
-  font-size: 12px;
+  font-size: 13px;
   color: #94a3b8;
 }
 
@@ -337,53 +334,63 @@ body {
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  height: fit-content;
 }
 
 .json-inline {
+  position: relative;
   margin-left: auto;
   font-size: 12px;
   color: #94a3b8;
+  cursor: pointer;
 }
 
 .json-inline pre {
   position: absolute;
+  bottom: 32px;
+  right: 0;
   background: #090d14;
   border: 1px solid #334155;
-  padding: 10px;
+  padding: 12px;
   border-radius: 8px;
   z-index: 20;
   color: #38bdf8;
+  text-align: left;
+  min-width: 240px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
 }
 
-/* Карточки остальных экранов (Выбор, Итоги, Журнал) */
 .glass-panel,
 .card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 24px;
+  width: 100%;
+  max-width: 1080px;
 }
 
 h1 {
-  font-size: 24px;
+  font-size: 26px;
   color: #f8fafc;
 }
 
 .subtitle {
   color: #94a3b8;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .exercise-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
 }
 
 .exercise-card {
   background: rgba(30, 41, 59, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: 14px;
+  padding: 22px;
   cursor: pointer;
   transition: 0.2s;
 }
@@ -398,12 +405,13 @@ h1 {
 }
 
 .exercise-card h3 {
-  margin-bottom: 6px;
+  font-size: 19px;
+  margin-bottom: 8px;
   color: #ffffff;
 }
 
 .exercise-card p {
-  font-size: 13px;
+  font-size: 14px;
   color: #94a3b8;
 }
 
@@ -411,40 +419,41 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .target-input-group input {
   background: rgba(15, 23, 42, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  padding: 12px 16px;
+  padding: 14px 16px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 17px;
   width: 100%;
-  max-width: 130px;
+  max-width: 360px;
   text-align: center;
 }
 
-
 .full-width {
   width: 100%;
-  padding: 14px;
+  max-width: 360px;
+  align-self: center;
+  padding: 16px;
   font-size: 16px;
+  margin-top: 8px;
 }
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
 }
-
 
 .summary-item,
 .history-item {
   background: rgba(30, 41, 59, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 16px;
+  padding: 18px;
   border-radius: 12px;
 }
 
@@ -457,17 +466,18 @@ h1 {
 
 .summary-item strong {
   display: block;
-  font-size: 18px;
-  margin-top: 4px;
+  font-size: 20px;
+  margin-top: 6px;
 }
 
 .action-row {
   display: flex;
   gap: 12px;
+  margin-top: 12px;
 }
 
 .secondary-btn {
-  padding: 12px 16px;
+  padding: 12px 18px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #e2e8f0;
@@ -476,7 +486,7 @@ h1 {
 }
 
 .primary-btn {
-  padding: 12px 20px;
+  padding: 12px 22px;
   background: #2563eb;
   border: none;
   color: #ffffff;
@@ -508,24 +518,83 @@ h1 {
   color: #f87171;
 }
 
-/* Адаптация под Mobile Version из макета Марьяны */
-@media (max-width: 768px) {
-  .dark-shell {
-    padding: 10px;
-  }
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 7, 13, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
 
+.modal-card {
+  background: linear-gradient(145deg, rgba(24, 36, 58, 0.98), rgba(13, 20, 33, 0.98));
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 20px;
+  padding: 32px 28px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.btn-modal-yes {
+  padding: 13px 18px;
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  border: 1px solid #4ade80;
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-modal-no {
+  padding: 13px 18px;
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  border: 1px solid #f87171;
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
   .window-content {
     padding: 16px;
+    justify-content: flex-start;
   }
 
   .app-window {
     flex-direction: column-reverse;
-    min-height: auto;
   }
 
   .left-sidebar {
     width: 100%;
-    height: 58px;
+    height: 60px;
     flex-direction: row;
     border-right: none;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -534,11 +603,14 @@ h1 {
 
   .workout-layout {
     grid-template-columns: 1fr;
+    height: auto;
+    min-height: auto;
     gap: 14px;
   }
 
   .camera-viewport {
     height: 280px;
+    flex: none;
   }
 
   .brand-title,

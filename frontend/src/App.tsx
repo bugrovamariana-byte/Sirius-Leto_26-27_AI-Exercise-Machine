@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Dumbbell, BarChart3 } from 'lucide-react';
 import type { Exercise, WorkoutRecord, AnalyzeFrameResponse } from './types/api';
 import { MOCK_EXERCISES, MOCK_WORKOUT_HISTORY } from './mocks/mockData';
 import { SelectScreen, ActiveWorkoutScreen } from './components/WorkoutScreens';
@@ -10,7 +11,7 @@ type Screen = 'select' | 'workout' | 'summary' | 'history';
 export function App() {
   const [screen, setScreen] = useState<Screen>('select');
   const [selectedExercise, setSelectedExercise] = useState<Exercise>(MOCK_EXERCISES[0]);
-  const [targetInput, setTargetInput] = useState<string>(String(MOCK_EXERCISES[0].defaultTarget));
+  const [targetInput, setTargetInput] = useState<string>('');
   const targetAmount = Math.max(1, Number(targetInput) || selectedExercise.defaultTarget);
 
   const [repsCount, setRepsCount] = useState<number>(0);
@@ -45,7 +46,7 @@ export function App() {
       repsCount: 0,
       phase: 'up',
       isCorrect: true,
-      feedbackMessage: 'Good',
+      feedbackMessage: 'Отлично',
     });
     setScreen('workout');
   };
@@ -57,7 +58,7 @@ export function App() {
       repsCount: next,
       phase: next % 2 === 0 ? 'up' : 'down',
       isCorrect: true,
-      feedbackMessage: 'Good',
+      feedbackMessage: 'Отлично',
     });
   };
 
@@ -92,25 +93,18 @@ export function App() {
       <div className="app-window">
         <aside className="left-sidebar">
           <button
-            className={screen === 'select' ? 'side-icon active' : 'side-icon'}
+            className={screen === 'select' || screen === 'workout' ? 'side-icon active' : 'side-icon'}
             onClick={() => setScreen('select')}
-            title="Главная / Выбор упражнения"
+            title="Выбор упражнения"
           >
-            🏠
-          </button>
-          <button
-            className={screen === 'workout' ? 'side-icon active' : 'side-icon'}
-            onClick={() => setScreen('workout')}
-            title="Тренировка"
-          >
-            🎥
+            <Dumbbell size={22} />
           </button>
           <button
             className={screen === 'history' ? 'side-icon active' : 'side-icon'}
             onClick={() => setScreen('history')}
             title="Журнал тренировок"
           >
-            📊
+            <BarChart3 size={22} />
           </button>
         </aside>
 
@@ -121,13 +115,12 @@ export function App() {
               target={targetInput}
               onSelect={(ex) => {
                 setSelectedExercise(ex);
-                setTargetInput(String(ex.defaultTarget));
+                setTargetInput('');
               }}
               onChangeTarget={setTargetInput}
               onStart={startWorkout}
             />
           )}
-
 
           {screen === 'workout' && (
             <ActiveWorkoutScreen
@@ -157,7 +150,9 @@ export function App() {
             />
           )}
 
-          {screen === 'history' && <HistoryScreen history={history} onClear={() => setHistory([])} />}
+          {screen === 'history' && (
+            <HistoryScreen history={history} onClear={() => setHistory([])} />
+          )}
         </main>
       </div>
     </div>

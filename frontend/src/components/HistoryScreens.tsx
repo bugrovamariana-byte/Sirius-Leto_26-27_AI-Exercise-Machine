@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Exercise, WorkoutRecord } from '../types/api';
 
 interface SummaryProps {
@@ -49,7 +50,7 @@ export function SummaryScreen({ exercise, reps, target, seconds, errors, onDisca
                     Не сохранять
                 </button>
                 <button className="primary-btn" onClick={onSave}>
-                    Сохранить в журнал (POST /api/workouts)
+                    Сохранить в журнал
                 </button>
             </div>
         </div>
@@ -62,19 +63,41 @@ interface HistoryProps {
 }
 
 export function HistoryScreen({ history, onClear }: HistoryProps) {
+    const [confirmClear, setConfirmClear] = useState(false);
+
+    const handleConfirmClear = () => {
+        onClear();
+        setConfirmClear(false);
+    };
+
     return (
         <div className="card">
             <div className="history-header">
-                <div>
-                    <h1>Журнал тренировок</h1>
-                    <p className="subtitle">История занятий (данные из GET /api/workouts)</p>
-                </div>
+                <h1>Журнал тренировок</h1>
+
                 {history.length > 0 && (
-                    <button className="btn-danger-outline" onClick={onClear}>
+                    <button className="btn-danger-outline" onClick={() => setConfirmClear(true)}>
                         Очистить журнал
                     </button>
                 )}
             </div>
+
+            {confirmClear && (
+                <div className="modal-backdrop" onClick={() => setConfirmClear(false)}>
+                    <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+                        <h3>Точно хотите очистить журнал?</h3>
+                        <p className="subtitle">Все сохранённые записи тренировок будут удалены без возможности восстановления.</p>
+                        <div className="modal-actions">
+                            <button className="btn-modal-yes" onClick={handleConfirmClear}>
+                                Да
+                            </button>
+                            <button className="btn-modal-no" onClick={() => setConfirmClear(false)}>
+                                Нет
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {history.length === 0 ? (
                 <p className="subtitle">Журнал пока пуст. Завершите тренировку, чтобы добавить запись.</p>
