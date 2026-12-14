@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Dumbbell, BarChart3 } from 'lucide-react';
 import type { Exercise, WorkoutRecord, AnalyzeFrameResponse } from './types/api';
 import { MOCK_EXERCISES, MOCK_WORKOUT_HISTORY } from './mocks/mockData';
-import { SelectScreen, ActiveWorkoutScreen } from './components/WorkoutScreens';
+import { SelectScreen } from './components/SelectScreen';
+import { ActiveWorkoutScreen } from './components/ActiveWorkoutScreen';
 import { SummaryScreen, HistoryScreen } from './components/HistoryScreens';
 import './App.css';
 

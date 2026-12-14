@@ -1,56 +1,7 @@
 import { useRef, useState } from 'react';
+import { Activity } from 'lucide-react';
 import type { Exercise, AnalyzeFrameResponse } from '../types/api';
-import { MOCK_EXERCISES, MOCK_ERRORS_BY_EXERCISE } from '../mocks/mockData';
-
-interface SelectProps {
-    selected: Exercise;
-    target: string;
-    onSelect: (ex: Exercise) => void;
-    onChangeTarget: (val: string) => void;
-    onStart: () => void;
-}
-
-export function SelectScreen({ selected, target, onSelect, onChangeTarget, onStart }: SelectProps) {
-    return (
-        <div className="glass-panel">
-            <div className="panel-header">
-                <h1>Vision Coach — Выбор упражнения</h1>
-                <p className="subtitle">Укажите цель подхода и запустите контроль техники</p>
-            </div>
-
-            <div className="exercise-grid">
-                {MOCK_EXERCISES.map((ex) => (
-                    <div
-                        key={ex.id}
-                        className={selected.id === ex.id ? 'exercise-card selected' : 'exercise-card'}
-                        onClick={() => onSelect(ex)}
-                    >
-                        <h3>{ex.title}</h3>
-                        <p>{ex.description}</p>
-                    </div>
-                ))}
-            </div>
-
-            <div className="target-input-group">
-                <label htmlFor="target">
-                    Цель ({selected.unit === 'reps' ? 'повторений' : 'секунд'}):
-                </label>
-                <input
-                    id="target"
-                    type="number"
-                    min={1}
-                    max={300}
-                    value={target}
-                    onChange={(e) => onChangeTarget(e.target.value)}
-                />
-            </div>
-
-            <button className="btn-finish full-width" onClick={onStart}>
-                НАЧАТЬ ТРЕНИРОВКУ
-            </button>
-        </div>
-    );
-}
+import { MOCK_ERRORS_BY_EXERCISE } from '../mocks/mockData';
 
 interface ActiveProps {
     exercise: Exercise;
@@ -81,6 +32,8 @@ export function ActiveWorkoutScreen({
 }: ActiveProps) {
     const [cameraActive, setCameraActive] = useState(false);
     const videoRef = useRef<HTMLVideoElement | null>(null);
+
+    const progressPercent = Math.min(100, Math.round((reps / target) * 100));
 
     const formatTime = (sec: number) => {
         const mins = Math.floor(sec / 60).toString().padStart(2, '0');
@@ -123,10 +76,14 @@ export function ActiveWorkoutScreen({
         <div className="workout-layout">
             <div className="workout-video-column">
                 <div className="top-bar-title">
-                    <button className="back-icon-btn" onClick={onBack} title="Назад">
+                    <button className="back-icon-btn" onClick={onBack} title="Назад к выбору">
                         &lt;
                     </button>
                     <span className="brand-title">Vision Coach</span>
+                    <div className="live-indicator">
+                        <Activity size={14} />
+                        <span>{paused ? 'ПАУЗА' : 'АНАЛИЗ ПОТОКА'}</span>
+                    </div>
                     <span className="mobile-ex-badge">{exercise.title.toUpperCase()}</span>
                 </div>
 
@@ -181,6 +138,9 @@ export function ActiveWorkoutScreen({
                         {exercise.unit === 'reps' ? 'ПОВТОРЕНИЯ:' : 'УДЕРЖАНИЕ (СЕК):'}
                     </span>
                     <div className="stat-big-number">{reps} <span className="stat-target">/ {target}</span></div>
+                    <div className="progress-track">
+                        <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
+                    </div>
                 </div>
 
                 <div className="stat-block">
