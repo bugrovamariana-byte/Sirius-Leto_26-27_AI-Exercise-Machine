@@ -1,3 +1,4 @@
+import time
 import cv2
 import mediapipe as mp
 
@@ -19,6 +20,14 @@ if cap is None:
     print("ошибка")
     exit()
 
+mode = "squats"  # squats, pushups или plank
+cnt = 0
+pos = ""
+
+t_plank = 0
+t_prev = 0
+running = False
+
 with mp_pose.Pose(
     min_detection_confidence=0.5, min_tracking_confidence=0.5
 ) as pose:  # настройка модели Pose
@@ -30,16 +39,15 @@ with mp_pose.Pose(
 
         image = cv2.cvtColor(
             frame, cv2.COLOR_BGR2RGB
-        )  # перевод из RGB в BRG (MediaPipe работает с RGB)
-
+        )  # перевод из BGR в RGB (MediaPipe работает с RGB)
         image.flags.writeable = False
 
-        res = pose.process(image)  # передача в нейростеть для распознавания позы
+        res = pose.process(image)  # передача в нейросеть для распознавания позы
 
         image.flags.writeable = True
         image = cv2.cvtColor(
             image, cv2.COLOR_RGB2BGR
-        )  # перевод из RGB в BRG для вывода на экран через OpenCV
+        )  # перевод из RGB в BGR для вывода на экран через OpenCV
 
         if res.pose_landmarks:
             mp_drawing.draw_landmarks(
@@ -54,10 +62,73 @@ with mp_pose.Pose(
                 ),  # цвета линий
             )
 
-        cv2.imshow("AI Coach - CV Module (MediaPipe)", image)  # вывод видеоокон
+            # сюда подставляются углы с бэкенда (сейчас стоят заглушки для теста)
+            knee_angle = 180
+            elbow_angle = 180
+            body_angle = 180
 
-        if cv2.waitKey(10) & 0xFF == ord("q"):
+            # считаем приседания
+            if mode == "squats":
+                if knee_angle > 160:
+                    pos = "up"
+                if knee_angle < 95 and pos == "up":
+                    pos = "down"
+                    cnt = cnt + 1
+
+            # считаем отжимания
+            if mode == "pushups":
+                if elbow_angle > 155:
+                    pos = "up"
+                if elbow_angle < 95 and pos == "up":
+                    pos = "down"
+                    cnt = cnt + 1
+
+            # секундомер для планки
+            if mode == "plank":
+                lm = res.pose_landmarks.landmark
+                shoulder_y = lm[mp_pose.PoseLandmark.LEFT_SHOULDER.value].y
+                wrist_y = lm[mp_pose.PoseLandmark.LEFT_WRIST.value].y
+
+                if body_angle > 160 and body_angle < 190 and shoulder_y < wrist_y - 0.05:
+                    if running == False:
+                        t_prev = time.time()
+                        running = True
+                    else:
+                        now = time.time()
+                        t_plank = t_plank + (now - t_prev)
+                        t_prev = now
+                else:
+                    running = False  # пауза, если упал или прогнулся
+        else:
+            running = False
+
+        # выводим текст в угол экрана
+        if mode == "plank":
+            text = "Plank: " + str(round(t_plank, 1)) + " sec"
+        else:
+            text = mode + ": " + str(cnt)
+
+        cv2.putText(
+            image, text, (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2
+        )
+
+        cv2.imshow("AI Coach - CV Module (MediaPipe)", image)  # вывод видеоокна
+
+        k = cv2.waitKey(10) & 0xFF
+        if k == ord("q"):
             break  # остановка скрипта по нажатию "q"
+        if k == ord("1"):
+            mode = "squats"
+            cnt = 0
+            pos = ""
+        if k == ord("2"):
+            mode = "pushups"
+            cnt = 0
+            pos = ""
+        if k == ord("3"):
+            mode = "plank"
+            t_plank = 0
+            running = False
 
 cap.release()
 cv2.destroyAllWindows()
