@@ -9,12 +9,34 @@ import './App.css';
 
 type Screen = 'select' | 'workout' | 'summary' | 'history';
 
+function playBeep(frequency: number, durationMs: number) {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + durationMs / 1000);
+  } catch {
+    // Игнорируем, если браузер заблокировал автозвук
+  }
+}
+
 export function App() {
   const [screen, setScreen] = useState<Screen>('select');
   const [selectedExercise, setSelectedExercise] = useState<Exercise>(MOCK_EXERCISES[0]);
   const [targetInput, setTargetInput] = useState<string>('');
   const targetAmount = Math.max(1, Number(targetInput) || selectedExercise.defaultTarget);
 
+  const [countdown, setCountdown] = useState<number>(0);
   const [repsCount, setRepsCount] = useState<number>(0);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [paused, setPaused] = useState<boolean>(false);
@@ -29,6 +51,20 @@ export function App() {
 
   useEffect(() => {
     if (screen !== 'workout' || paused) return;
+
+    if (countdown > 0) {
+      const prepTimer = setTimeout(() => {
+        const nextVal = countdown - 1;
+        setCountdown(nextVal);
+        if (nextVal > 0) {
+          playBeep(520, 140);
+        } else {
+          playBeep(880, 320);
+        }
+      }, 1000);
+      return () => clearTimeout(prepTimer);
+    }
+
     const timer = setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
       if (selectedExercise.unit === 'seconds') {
@@ -36,9 +72,11 @@ export function App() {
       }
     }, 1000);
     return () => clearInterval(timer);
-  }, [screen, paused, selectedExercise]);
+  }, [screen, paused, countdown, selectedExercise]);
 
   const startWorkout = () => {
+    playBeep(520, 140);
+    setCountdown(3);
     setRepsCount(0);
     setElapsedSeconds(0);
     setPaused(false);
@@ -53,6 +91,7 @@ export function App() {
   };
 
   const handleAddRep = () => {
+    if (countdown > 0) return;
     const next = repsCount + 1;
     setRepsCount(next);
     setFeedback({
@@ -64,6 +103,7 @@ export function App() {
   };
 
   const handleAddError = (errText: string) => {
+    if (countdown > 0) return;
     setSessionErrors((prev) => [...prev, errText]);
     setFeedback({
       repsCount,
@@ -127,6 +167,8 @@ export function App() {
             <ActiveWorkoutScreen
               exercise={selectedExercise}
               target={targetAmount}
+              countdown={countdown}
+              onSkipCountdown={() => setCountdown(0)}
               reps={repsCount}
               seconds={elapsedSeconds}
               paused={paused}
@@ -152,7 +194,17 @@ export function App() {
           )}
 
           {screen === 'history' && (
-            <HistoryScreen history={history} onClear={() => setHistory([])} />
+            <HistoryScreen
+              history={history}
+              onDeleteOne={(id) => setHistory((prev) => prev.filter((item) => item.id !== id))}
+              onEndSession={() => {
+                setHistory([]);
+                setSelectedExercise(MOCK_EXERCISES[0]);
+                setTargetInput('');
+                setScreen('select');
+              }}
+              onNewWorkout={() => setScreen('select')}
+            />
           )}
         </main>
       </div>
